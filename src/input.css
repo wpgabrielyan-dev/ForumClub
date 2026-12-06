@@ -1,0 +1,78 @@
+@import "tailwindcss";
+/* #1D1F2C */
+@theme {
+  --font-nunito: "Nunito", sans-serif;
+
+  --color-bg-dark: #212332;
+  --color-bg-light: #fdfdfd;
+  --color-text-color: #fdfdfd;
+  --color-accent-purple: #b248f8;
+  --color-accent-hover: #9b32e0;
+  --color-topic-btn: #1e293b;
+  --color-topic-btn-hover: #be65f9;
+}
+@layer components {
+  .nav-link {
+    @apply font-nunito text-base font-normal text-bg-light no-underline transition-colors duration-200 hover:text-accent-purple;
+  }
+}
+@layer components {
+  .topic-card {
+    @apply border border-solid border-gray-300
+        rounded-lg shadow-[2px_2px_5px_gray]
+        w-full max-w-2xl
+        cursor-pointer  mt-5 p-2.5
+        text-bg-light
+        hover:scale-[1.025];
+  }
+}
+@layer components {
+  .topic-cards {
+    @apply cursor-pointer  mt-5 
+        text-bg-light
+        hover:scale-[1.025];
+  }
+}
+@layer components {
+  .create-topic-btn {
+    @apply font-nunito font-semibold text-base
+        text-topic-btn bg-accent-purple
+        border-0 px-5 py-2.5 rounded-full mt-5
+        cursor-pointer transition-all duration-300
+        hover:bg-topic-btn-hover hover:-translate-y-0.5;
+  }
+}
+
+@layer components {
+  .modal {
+    @apply hidden fixed inset-0
+        w-full h-full
+        bg-white/15 backdrop-blur-xl
+        justify-center items-center
+        z-1000 p-3.75;
+  }
+
+  .modalContent {
+    @apply relative w-full max-w-225
+        h-[85vh] overflow-hidden;
+  }
+
+  .modalContent iframe {
+    @apply w-full h-full border-0;
+  }
+
+  .modalContent .closeModal {
+    @apply bg-transparent text-white
+        w-9 h-9 min-h-9
+        absolute top-3 right-3
+        flex justify-center items-center
+        p-0 m-0 border-0 rounded-full
+        text-[25px] cursor-pointer z-10;
+  }
+}
+
+@media (max-width: 600px) {
+  .modalContent {
+    @apply w-full h-[90vh];
+  }
+}
